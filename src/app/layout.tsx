@@ -106,6 +106,7 @@ export default function RootLayout({
         <SchemaOrg />
         <GoogleTranslate />
         {children}
+        <script src="https://hub.vnpis.com/widget.js" data-site="cuuhodauin.com" data-color="#0f172a" async />
       </body>
     </html>
   );
