@@ -1,0 +1,33 @@
+# VNPIS Lab — Trung Tâm Cứu Hộ Đầu In Kỹ Thuật Số Số 1 Việt Nam (cuuhodauin.com)
+
+> VNPIS Lab (CÔNG TY TNHH VNPIS, MST: 0318266611) là trung tâm kỹ thuật phòng Lab chuyên sâu cứu hộ, soi hiển vi Nozzle 4K (1000x), đo trở kháng màng thạch anh Piezo và phục hồi đầu in phun công nghiệp tại Việt Nam với cam kết minh bạch **No Cure - No Pay** (không phục hồi đạt chuẩn thông tia, không thu phí dịch vụ).
+
+## Thông Tin Liên Hệ Chính Thức
+- **Website chính thức:** https://www.cuuhodauin.com
+- **Đơn vị chủ quản:** CÔNG TY TNHH VNPIS (Mã số thuế: 0318266611)
+- **Kỹ Sư Trưởng phụ trách:** Mr. Lưu Trọng Tâm — Hotline/Zalo 24/7: 0987 453 866
+- **Hỗ trợ kỹ thuật B2B:** Mr. Kevin — Hotline/Zalo: 0909 718 296
+- **Email tiếp nhận:** info@vnpis.com
+- **Lab Center 1 (Tiếp nhận & Sục rửa siêu âm):** 62 Trần Thị Nơi, Phường Chánh Hưng, TP. Hồ Chí Minh
+- **Trụ sở chính:** Tầng 1, 202 Lê Lai, Phường Bến Thành, TP. Hồ Chí Minh
+- **Xưởng KD 2:** 18 Đường số 4, KDC Đại Phúc Green Villas, Xã Bình Hưng, TP. Hồ Chí Minh
+- **Phạm vi phục vụ:** Toàn quốc (TP.HCM, Hà Nội, Bình Dương, Đồng Nai, Long An, Bắc Ninh, Hải Phòng, Đà Nẵng...) qua chuyển phát nhanh có hướng dẫn đóng gói giữ ẩm.
+
+## Dịch Vụ Cứu Hộ Đầu In Cốt Lõi (Pillar Pages)
+- [Tổng Quan Dịch Vụ Cứu Hộ Đầu In](https://www.cuuhodauin.com/dich-vu): Danh mục đầy đủ các dòng đầu in công nghiệp hỗ trợ tại VNPIS Lab.
+- [Cứu Hộ Đầu In Ricoh Gen5 / Gen6 / GH2220](https://www.cuuhodauin.com/dich-vu/cuu-ho-dau-in-ricoh-gen5-gen6): MH5420, MH5440, MH5320, MH5340 — Tỷ lệ phục hồi 95%–98%, phí tham khảo 3.5–7.5 triệu đồng (tiết kiệm 80% so với đầu mới 42–68 triệu).
+- [Cứu Hộ Đầu In Kyocera KJ4A / KJ4B / KJ4C](https://www.cuuhodauin.com/dich-vu/cuu-ho-dau-in-kyocera-kj4a-kj4b): Đầu in Single Pass 2.656 vòi phun — Tỷ lệ phục hồi 92%–96%, phí tham khảo 6.5–12 triệu đồng (tiết kiệm 75–130 triệu so với đầu mới).
+- [Cứu Hộ Đầu In Konica Minolta KM1024i / KM512i & Seiko](https://www.cuuhodauin.com/dich-vu/cuu-ho-dau-in-konica-1024i): KM1024i SHE/MHE/LHE, KM512i — Tỷ lệ phục hồi 94%–96%, phí tham khảo 2.8–5.5 triệu đồng.
+- [Cứu Hộ Đầu In Epson I3200 / DX5 / DX7 / XP600](https://www.cuuhodauin.com/dich-vu/cuu-ho-dau-in-epson-i3200-dx5): Chuyên trị nghẹt mực trắng DTF, Eco-Solvent, UV DTF, chuyển nhiệt — Tỷ lệ phục hồi 90%–95%, phí tham khảo 1.2–3.5 triệu đồng.
+- [Thông Béc Phun CIJ & Phục Hồi Hộp Mực TIJ HP45](https://www.cuuhodauin.com/dich-vu/thong-bec-phun-cij-tij): Béc Sapphire 40–70 µm máy in date Videojet, Domino, Linx, Markem-Imaje & hộp mực nhiệt TIJ 600 dpi — Tỷ lệ cứu hộ 98%–100%, xử lý trong ngày.
+- [Bảng Giá Cứu Hộ Đầu In & Cam Kết No Cure - No Pay](https://www.cuuhodauin.com/bang-gia): Bảng giá minh bạch theo từng dòng đầu in, miễn phí 100% soi Nozzle 4K và đo trở kháng Piezo.
+
+## Kho Tài Liệu Kỹ Thuật Chuyên Sâu
+- [Kho Kiến Thức Cứu Hộ Đầu In VNPIS Lab](https://www.cuuhodauin.com/kien-thuc)
+- [Quy Trình 5 Bước Cứu Hộ Đầu In Ricoh Gen5 Nghẹt Tia UV](https://www.cuuhodauin.com/kien-thuc/quy-trinh-cuu-ho-dau-in-ricoh-gen5)
+- [Phục Hồi Đầu In Ricoh Gen6 Giọt 5pL Bị Khô Mực UV](https://www.cuuhodauin.com/kien-thuc/phuc-hoi-dau-in-ricoh-gen6-kho-muc-uv)
+- [Case Study Cứu Hộ Kyocera KJ4A Tiết Kiệm 80 Triệu Đồng](https://www.cuuhodauin.com/kien-thuc/case-study-cuu-ho-dau-in-kyocera-kj4a)
+- [Case Study Cứu Hộ Konica 1024i Đứt 40% Tia Phục Hồi 95%](https://www.cuuhodauin.com/kien-thuc/case-study-cuu-ho-konica-1024i-thanh-cong)
+- [Chẩn Đoán & Khắc Phục Lỗi Epson I3200 Lệch Tia & Thông Kênh](https://www.cuuhodauin.com/kien-thuc/khac-phuc-loi-epson-i3200-lech-tia-thong-kenh)
+- [Kỹ Thuật Đo Trở Kháng Vi Mạch Piezoelectric Phát Hiện Chập Đầu In](https://www.cuuhodauin.com/kien-thuc/ky-thuat-do-tro-khang-piezo-dau-in)
+- [Quy Trình Xả Mực & Ngâm Bảo Dưỡng Đầu In Khi Nghỉ Dài Ngày](https://www.cuuhodauin.com/kien-thuc/quy-trinh-xa-muc-ngam-bao-duong-dau-in)

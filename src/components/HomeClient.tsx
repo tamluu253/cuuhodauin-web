@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArticleMetadata } from "@/lib/articles";
+import SiteFooter from "@/components/SiteFooter";
 
 const languages = [
   { code: 'vi', name: 'Tiếng Việt', label: 'VI', flag: '🇻🇳' },
@@ -15,7 +16,13 @@ const languages = [
   { code: 'th', name: 'ไทย (Thai)', label: 'TH', flag: '🇹🇭' },
 ];
 
-export default function HomeClient({ latestArticles }: { latestArticles: ArticleMetadata[] }) {
+export default function HomeClient({
+  latestArticles,
+  totalArticles = 18,
+}: {
+  latestArticles: ArticleMetadata[];
+  totalArticles?: number;
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formState, setFormState] = useState({ name: '', phone: '', message: '' });
   const [loading, setLoading] = useState(false);
@@ -133,15 +140,15 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-7">
+            <nav className="hidden md:flex items-center gap-6" aria-label="Điều hướng chính">
+              <Link href="/dich-vu" className="text-navy-100 hover:text-white text-sm font-semibold transition-colors">Dịch Vụ Cứu Hộ</Link>
+              <Link href="/bang-gia" className="text-navy-100 hover:text-white text-sm font-semibold transition-colors">Bảng Giá</Link>
               <a href="#quy-trinh-lab" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Quy Trình Lab</a>
-              <a href="#dau-in-ho-tro" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Đầu In Hỗ Trợ</a>
               <Link href="/kien-thuc" className="text-amber-300 hover:text-white text-sm font-bold transition-colors flex items-center gap-1">
-                📚 Blog / Kiến Thức
+                📚 Kiến Thức Lab
               </Link>
-              <a href="#tra-cuu-qr" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Tra Cứu QR</a>
-              <a href="#hoi-dap" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Hỏi Đáp FAQ</a>
-              <a href="#lien-he" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Liên Hệ VNPIS</a>
+              <a href="#hoi-dap" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Hỏi Đáp</a>
+              <a href="#lien-he" className="text-navy-100 hover:text-white text-sm font-medium transition-colors">Liên Hệ</a>
             </nav>
 
             <div className="hidden md:flex items-center gap-3 relative">
@@ -271,9 +278,10 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
                 </div>
               </div>
 
+              <Link href="/dich-vu" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-navy-100 font-semibold hover:text-white hover:bg-navy-800 rounded-md text-sm">Dịch Vụ Cứu Hộ Đầu In</Link>
+              <Link href="/bang-gia" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-amber-300 font-bold hover:text-white hover:bg-navy-800 rounded-md text-sm">💰 Bảng Giá No Cure - No Pay</Link>
               <a href="#quy-trinh-lab" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-navy-100 hover:text-white hover:bg-navy-800 rounded-md text-sm">Quy Trình Lab</a>
-              <a href="#dau-in-ho-tro" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-navy-100 hover:text-white hover:bg-navy-800 rounded-md text-sm">Đầu In Hỗ Trợ</a>
-              <Link href="/kien-thuc" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-amber-300 font-bold hover:text-white hover:bg-navy-800 rounded-md text-sm">📚 Blog / Kiến Thức</Link>
+              <Link href="/kien-thuc" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-amber-300 font-bold hover:text-white hover:bg-navy-800 rounded-md text-sm">📚 Kho Kiến Thức Lab</Link>
               <a href="#tra-cuu-qr" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-navy-100 hover:text-white hover:bg-navy-800 rounded-md text-sm">Tra Cứu QR Video</a>
               <a href="#hoi-dap" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-navy-100 hover:text-white hover:bg-navy-800 rounded-md text-sm">Hỏi Đáp FAQ</a>
               <a href="#lien-he" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-navy-100 hover:text-white hover:bg-navy-800 rounded-md text-sm">Liên Hệ VNPIS</a>
@@ -322,8 +330,11 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
             <a href="#lien-he" className="w-full sm:w-auto px-8 py-4 bg-amber-400 text-navy-950 font-bold rounded-xl hover:bg-amber-300 transition-colors shadow-xl text-base">
               🚀 Gửi Đầu In Chẩn Đoán Miễn Phí
             </a>
-            <Link href="/kien-thuc" className="w-full sm:w-auto px-8 py-4 bg-navy-800 text-white font-semibold rounded-xl border border-navy-600 hover:bg-navy-700 transition-colors text-base">
-              📚 Khám Phá Gần 300 Bài Viết Cứu Hộ
+            <Link href="/bang-gia" className="w-full sm:w-auto px-8 py-4 bg-navy-800 text-white font-semibold rounded-xl border border-navy-600 hover:bg-navy-700 transition-colors text-base">
+              💰 Bảng Giá No Cure - No Pay
+            </Link>
+            <Link href="/kien-thuc" className="w-full sm:w-auto px-7 py-4 bg-navy-950/70 text-amber-300 font-semibold rounded-xl border border-navy-700 hover:bg-navy-800 transition-colors text-base">
+              📚 {totalArticles} Chuyên Đề Lab
             </Link>
           </div>
         </div>
@@ -371,7 +382,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-navy-900">Danh Mục Đầu In Phun Công Nghiệp Được Hỗ Trợ Phục Hồi</h2>
-            <p className="mt-3 text-slate-600">VNPIS Lab sở hữu bộ gá gá chuyên dụng cho tất cả các dòng đầu in công nghiệp khổ lớn và máy hiện đại.</p>
+            <p className="mt-3 text-slate-600">VNPIS Lab sở hữu bộ gá chuyên dụng cho tất cả các dòng đầu in công nghiệp khổ lớn và máy in hiện đại. Nhấp vào từng dòng đầu in để xem quy trình &amp; báo giá chi tiết.</p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -383,7 +394,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">Tỷ lệ cứu hộ 98%</span>
-                <a href="#lien-he" className="text-xs font-bold text-navy-700 hover:text-navy-900">Báo giá &rarr;</a>
+                <Link href="/dich-vu/cuu-ho-dau-in-ricoh-gen5-gen6" className="text-xs font-bold text-navy-700 hover:text-amber-600">Xem quy trình &amp; giá &rarr;</Link>
               </div>
             </div>
 
@@ -395,7 +406,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">Tỷ lệ cứu hộ 95%</span>
-                <a href="#lien-he" className="text-xs font-bold text-navy-700 hover:text-navy-900">Báo giá &rarr;</a>
+                <Link href="/dich-vu/cuu-ho-dau-in-kyocera-kj4a-kj4b" className="text-xs font-bold text-navy-700 hover:text-amber-600">Xem quy trình &amp; giá &rarr;</Link>
               </div>
             </div>
 
@@ -407,7 +418,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">Tỷ lệ cứu hộ 96%</span>
-                <a href="#lien-he" className="text-xs font-bold text-navy-700 hover:text-navy-900">Báo giá &rarr;</a>
+                <Link href="/dich-vu/cuu-ho-dau-in-konica-1024i" className="text-xs font-bold text-navy-700 hover:text-amber-600">Xem quy trình &amp; giá &rarr;</Link>
               </div>
             </div>
 
@@ -419,7 +430,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">Tỷ lệ cứu hộ 92%</span>
-                <a href="#lien-he" className="text-xs font-bold text-navy-700 hover:text-navy-900">Báo giá &rarr;</a>
+                <Link href="/dich-vu/cuu-ho-dau-in-epson-i3200-dx5" className="text-xs font-bold text-navy-700 hover:text-amber-600">Xem quy trình &amp; giá &rarr;</Link>
               </div>
             </div>
 
@@ -431,7 +442,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">Tỷ lệ cứu hộ 100%</span>
-                <a href="#lien-he" className="text-xs font-bold text-navy-700 hover:text-navy-900">Báo giá &rarr;</a>
+                <Link href="/dich-vu/thong-bec-phun-cij-tij" className="text-xs font-bold text-navy-700 hover:text-amber-600">Xem quy trình &amp; giá &rarr;</Link>
               </div>
             </div>
 
@@ -443,7 +454,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
               </div>
               <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">Tỷ lệ cứu hộ 100%</span>
-                <a href="#lien-he" className="text-xs font-bold text-navy-700 hover:text-navy-900">Báo giá &rarr;</a>
+                <Link href="/dich-vu/thong-bec-phun-cij-tij" className="text-xs font-bold text-navy-700 hover:text-amber-600">Xem quy trình &amp; giá &rarr;</Link>
               </div>
             </div>
           </div>
@@ -455,7 +466,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
             <span className="px-4 py-1.5 bg-navy-900 text-amber-400 text-xs font-bold rounded-full uppercase tracking-wider">Kho Bài Viết Chuyên Ngành Cứu Hộ Đầu In</span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 mt-3">Tài Liệu Kỹ Thuật, Hướng Dẫn Bảo Trì & Quảng Cáo Sản Phẩm</h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 mt-3">Cẩm Nang Kỹ Thuật Cứu Hộ & Bảo Trì Đầu In Chuẩn Lab</h2>
             <p className="mt-3 text-slate-600 max-w-3xl mx-auto">
               Tổng hợp toàn bộ kiến thức chuyên sâu về xử lý sự cố nghẹt đầu in, lựa chọn mực in chuyên dụng và quy trình bảo vệ linh kiện ngành in kỹ thuật số.
             </p>
@@ -464,16 +475,28 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
           {/* Grid Cards (Latest Articles) */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {latestArticles.map((article) => (
-              <Link key={article.slug} href={`/kien-thuc/${article.slug}`} className="group bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
+              <Link key={article.slug} href={`/kien-thuc/${article.slug}`} className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
                 <div>
-                  <div className="flex justify-between items-center mb-4">
-                    <span className="px-3 py-1 bg-navy-50 text-navy-800 text-xs font-bold rounded-full">{article.category}</span>
-                    <time className="text-xs text-slate-400 font-medium">{new Date(article.date).toLocaleDateString('vi-VN')}</time>
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-navy-900">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      width={1200}
+                      height={675}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                   </div>
-                  <h3 className="text-lg font-bold text-navy-900 mb-3 group-hover:text-amber-500 transition-colors line-clamp-2">{article.title}</h3>
-                  <p className="text-slate-600 text-sm mb-4 line-clamp-3">{article.description}</p>
+                  <div className="p-6 pb-3">
+                    <div className="flex justify-between items-center gap-2 mb-3">
+                      <span className="px-2.5 py-1 bg-navy-50 text-navy-800 text-[11px] font-bold rounded-full">{article.category}</span>
+                      <time className="text-xs text-slate-400 font-medium">{new Date(article.date).toLocaleDateString('vi-VN')}</time>
+                    </div>
+                    <h3 className="text-lg font-bold text-navy-900 mb-2.5 group-hover:text-amber-600 transition-colors line-clamp-2">{article.title}</h3>
+                    <p className="text-slate-600 text-sm line-clamp-3">{article.description}</p>
+                  </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-slate-100 text-navy-700 font-bold text-sm inline-flex items-center gap-2 group-hover:text-amber-600">
+                <div className="mx-6 mb-5 mt-3 pt-3 border-t border-slate-100 text-navy-700 font-bold text-sm inline-flex items-center gap-2 group-hover:text-amber-600">
                   Đọc bài viết chi tiết <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </div>
               </Link>
@@ -595,7 +618,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
           <div className="mt-10 p-6 bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
             <div>
               <p className="font-bold text-base text-amber-300">Bạn còn câu hỏi khác về tình trạng đầu in của mình?</p>
-              <p className="text-xs text-navy-200 mt-0.5">Gọi ngay hotline kỹ thuật 24/7 để kỹ sư trưởng VNPIS hỗ trợ trực tiếp.</p>
+              <p className="text-xs text-navy-200 mt-0.5">Gọi ngay hotline kỹ thuật 24/7 để đội ngũ kỹ sư VNPIS Lab hỗ trợ trực tiếp.</p>
             </div>
             <a
               href="tel:0987453866"
@@ -788,19 +811,7 @@ export default function HomeClient({ latestArticles }: { latestArticles: Article
       </section>
 
       {/* Footer */}
-      <footer className="bg-navy-950 py-10 border-t border-navy-800 text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/vnpis-logo.png"
-              alt="VNPIS Lab"
-              className="h-9 w-auto object-contain bg-white rounded-md px-2 py-0.5"
-            />
-            <span className="text-navy-300 text-xs sm:text-sm font-medium">CÔNG TY TNHH VNPIS &mdash; Trung tâm Cứu hộ Đầu in Kỹ thuật số số 1 Việt Nam</span>
-          </div>
-          <p className="text-navy-400 text-xs sm:text-sm">&copy; {new Date().getFullYear()} VNPIS. All rights reserved.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

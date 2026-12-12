@@ -56,3 +56,4 @@ files.forEach(f => {
 });
 
 console.log('Successfully updated descriptions for', updated, 'articles.');
+

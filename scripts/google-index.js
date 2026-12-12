@@ -1,87 +1,89 @@
+#!/usr/bin/env node
 /**
- * Google Indexing API Automator
- * 
- * Usage:
- * 1. Create a Service Account in Google Cloud Console.
- * 2. Download the JSON key and save it as 'service-account.json' in this folder.
- * 3. Add the service account email as an Owner in your Google Search Console property.
- * 4. Run `node scripts/google-index.js` to ping the URLs.
+ * Google Indexing API Automator for www.cuuhodauin.com
+ * Reads GA_CLIENT_EMAIL & GA_PRIVATE_KEY from .env.local (or sibling workspace .env.local)
+ * and sends URL_UPDATED notifications for priority Pillar Pages & Flagship Articles.
  */
 
-const { google } = require('googleapis');
 const fs = require('fs');
 const path = require('path');
+const { google } = require('googleapis');
 
-const keyFilePath = path.join(__dirname, 'service-account.json');
+const DOMAIN = 'https://www.cuuhodauin.com';
 
-// Check if credentials exist
-if (!fs.existsSync(keyFilePath)) {
-  console.error("❌ LỖI: Không tìm thấy file 'service-account.json'. Vui lòng làm theo hướng dẫn trong file để tạo Google Service Account.");
-  process.exit(1);
-}
-
-const key = require('./service-account.json');
-const jwtClient = new google.auth.JWT(
-  key.client_email,
-  null,
-  key.private_key,
-  ['https://www.googleapis.com/auth/indexing'],
-  null
-);
-
-// Danh sách các URL Hub cần ưu tiên index (Cập nhật cho CIJ & TIJ Hubs)
 const urlsToIndex = [
-  'https://vnpis.com/solutions/uv-single-pass-printing',
-  'https://vnpis.com/solutions/pad-printing',
-  'https://vnpis.com/solutions/screen-printing',
-  'https://vnpis.com/solutions/industrial-coding',
-  'https://vnpis.com/solutions/variable-data-printing',
-  'https://vnpis.com/products/industrial-ink',
-  'https://vnpis.com/products/cij-printers',
-  'https://vnpis.com/products/tij-printers',
-  'https://vnpis.com/products/consumables',
-  'https://vnpis.com/services/machine-rental',
-  'https://vnpis.com/services/machine-repair',
-  'https://vnpis.com/services/screen-printing-service',
-  'https://vnpis.com/services/color-management',
-  'https://vnpis.com/videos',
-  'https://vnpis.com/faq'
+  `${DOMAIN}/`,
+  `${DOMAIN}/dich-vu`,
+  `${DOMAIN}/bang-gia`,
+  `${DOMAIN}/dich-vu/cuu-ho-dau-in-ricoh-gen5-gen6`,
+  `${DOMAIN}/dich-vu/cuu-ho-dau-in-kyocera-kj4a-kj4b`,
+  `${DOMAIN}/dich-vu/cuu-ho-dau-in-konica-1024i`,
+  `${DOMAIN}/dich-vu/cuu-ho-dau-in-epson-i3200-dx5`,
+  `${DOMAIN}/dich-vu/thong-bec-phun-cij-tij`,
+  `${DOMAIN}/kien-thuc`,
+  `${DOMAIN}/kien-thuc/quy-trinh-cuu-ho-dau-in-ricoh-gen5`,
+  `${DOMAIN}/kien-thuc/phuc-hoi-dau-in-ricoh-gen6-kho-muc-uv`,
+  `${DOMAIN}/kien-thuc/case-study-cuu-ho-dau-in-kyocera-kj4a`,
+  `${DOMAIN}/kien-thuc/case-study-cuu-ho-konica-1024i-thanh-cong`,
+  `${DOMAIN}/kien-thuc/khac-phuc-loi-epson-i3200-lech-tia-thong-kenh`,
+  `${DOMAIN}/kien-thuc/bao-gia-phuc-hoi-dau-in-cong-nghiep`,
 ];
 
+function loadEnvFile(envPath) {
+  if (!fs.existsSync(envPath)) return;
+  const content = fs.readFileSync(envPath, 'utf8');
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIndex = trimmed.indexOf('=');
+    if (eqIndex === -1) continue;
+    const key = trimmed.slice(0, eqIndex).trim();
+    let val = trimmed.slice(eqIndex + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
 async function pingGoogle() {
-  console.log("🚀 Bắt đầu gửi yêu cầu index lên Google Search Console...");
-  
-  try {
-    await jwtClient.authorize();
-    console.log("✅ Đã xác thực Service Account thành công!");
-  } catch (error) {
-    console.error("❌ Lỗi xác thực:", error.message);
-    return;
+  loadEnvFile(path.join(process.cwd(), '.env.local'));
+  loadEnvFile(path.join(process.cwd(), '..', 'vnpis-web', '.env.local'));
+  loadEnvFile(path.join(process.cwd(), '..', 'inanvnpis-web', '.env.local'));
+
+  const clientEmail = process.env.GA_CLIENT_EMAIL?.trim();
+  const privateKey = process.env.GA_PRIVATE_KEY?.trim()?.replace(/\\n/g, '\n');
+
+  if (!clientEmail || !privateKey) {
+    console.error('❌ Thiếu GA_CLIENT_EMAIL hoặc GA_PRIVATE_KEY trong .env.local');
+    process.exit(1);
   }
 
-  const indexing = google.indexing({
-    version: 'v3',
-    auth: jwtClient,
+  const auth = new google.auth.GoogleAuth({
+    credentials: { client_email: clientEmail, private_key: privateKey },
+    scopes: ['https://www.googleapis.com/auth/indexing'],
   });
+
+  const indexing = google.indexing({ version: 'v3', auth });
+  let ok = 0;
 
   for (const url of urlsToIndex) {
     try {
-      const response = await indexing.urlNotifications.publish({
-        requestBody: {
-          url: url,
-          type: 'URL_UPDATED',
-        },
+      await indexing.urlNotifications.publish({
+        requestBody: { url, type: 'URL_UPDATED' },
       });
-      console.log(`✅ Đã gửi: ${url}`);
+      console.log(`✅ Đã ping Indexing API: ${url}`);
+      ok++;
     } catch (error) {
-      console.error(`❌ Lỗi gửi ${url}:`, error.message);
+      console.warn(`⚠️ Không thể ping ${url}: ${error.message}`);
+      if (error.message?.includes('API has not been used') || error.message?.includes('Permission denied')) {
+        break;
+      }
     }
-    
-    // Ngủ 1 giây để tránh Rate Limit của Google (100 request/phút)
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await new Promise((r) => setTimeout(r, 300));
   }
-  
-  console.log("🎉 Hoàn tất quá trình gửi yêu cầu Index.");
+
+  console.log(`🎯 Hoàn tất ping ${ok}/${urlsToIndex.length} URL.`);
 }
 
 pingGoogle();

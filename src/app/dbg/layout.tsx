@@ -11,3 +11,4 @@ export const metadata: Metadata = {
 export default function DbgLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
+
