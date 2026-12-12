@@ -3,13 +3,24 @@ export const revalidate = 0;
 
 import { NextResponse } from 'next/server';
 import { BetaAnalyticsDataClient } from '@google-analytics/data';
-import { getTopKeywords } from '@/app/dbg/gsc';
+import { getGscData } from '@/app/dbg/gsc';
 
-const propertyId = '549458447'; // GA4 Property ID chuẩn từ Screenshot cho cuuhodauin.com (Ghi đè ID cũ 549663166 trên Vercel)
+// GA4 Property ID thực tế của Measurement ID G-Y2MV182611 (dùng chung multi-domain VNPIS, lọc riêng hostName cuuhodauin.com)
+const propertyId = '549663166';
+
+const cuuhodauinHostFilter = {
+  filter: {
+    fieldName: 'hostName',
+    stringFilter: {
+      matchType: 'CONTAINS' as const,
+      value: 'cuuhodauin.com',
+    },
+  },
+};
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const period = searchParams.get('period') || 'day';
+  const period = searchParams.get('period') || 'week';
 
   // Calculate date ranges
   const endDate = 'today';
@@ -46,8 +57,16 @@ export async function GET(request: Request) {
       sessions: 0,
       newUsers: 0,
       eventCount: 0,
+      pageViews: 0,
       topPages: [],
       topKeywords: [],
+      gscPages: [],
+      gscTotals: {
+        totalClicks: 0,
+        totalImpressions: 0,
+        avgCtr: '0.0%',
+        avgPosition: '-',
+      },
       error: 'Vui lòng bổ sung GA_CLIENT_EMAIL và GA_PRIVATE_KEY trong Vercel Environment Variables để xem dữ liệu tự động.',
     });
   }
@@ -60,37 +79,6 @@ export async function GET(request: Request) {
       },
     });
 
-    // Run report for overview metrics
-    const [overviewResponse] = await analyticsDataClient.runReport({
-      property: `properties/${propertyId}`,
-      dateRanges: [{ startDate, endDate }],
-      metrics: [
-        { name: 'sessions' },
-        { name: 'newUsers' },
-        { name: 'eventCount' },
-      ],
-    });
-
-    // Run report for top pages
-    const [pagesResponse] = await analyticsDataClient.runReport({
-      property: `properties/${propertyId}`,
-      dateRanges: [{ startDate, endDate }],
-      dimensions: [{ name: 'pageTitle' }],
-      metrics: [{ name: 'screenPageViews' }],
-      limit: 5,
-    });
-
-    const sessions = parseInt(overviewResponse.rows?.[0]?.metricValues?.[0]?.value || '0', 10);
-    const newUsers = parseInt(overviewResponse.rows?.[0]?.metricValues?.[1]?.value || '0', 10);
-    const eventCount = parseInt(overviewResponse.rows?.[0]?.metricValues?.[2]?.value || '0', 10);
-
-    const topPages = pagesResponse.rows
-      ?.map((row) => ({
-        title: row.dimensionValues?.[0]?.value || 'Trang chưa đặt tên',
-        views: parseInt(row.metricValues?.[0]?.value || '0', 10),
-      }))
-      .filter((page) => !page.title.includes('INANVNPIS') && !page.title.includes('VNPIS Solutions')) || [];
-
     const periodDaysMap: Record<string, number> = {
       day: 1,
       week: 7,
@@ -100,8 +88,48 @@ export async function GET(request: Request) {
     };
     const periodDays = periodDaysMap[period] || 7;
 
-    // Fetch Search Console Top Keywords
-    const topKeywords = await getTopKeywords(periodDays);
+    const [[overviewResponse], [pagesResponse], gscData] = await Promise.all([
+      analyticsDataClient.runReport({
+        property: `properties/${propertyId}`,
+        dateRanges: [{ startDate, endDate }],
+        dimensionFilter: cuuhodauinHostFilter,
+        metrics: [
+          { name: 'sessions' },
+          { name: 'newUsers' },
+          { name: 'eventCount' },
+          { name: 'screenPageViews' },
+        ],
+      }),
+      analyticsDataClient.runReport({
+        property: `properties/${propertyId}`,
+        dateRanges: [{ startDate, endDate }],
+        dimensionFilter: cuuhodauinHostFilter,
+        dimensions: [{ name: 'pageTitle' }, { name: 'pagePath' }],
+        metrics: [{ name: 'screenPageViews' }],
+        orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
+        limit: 15,
+      }),
+      getGscData(periodDays),
+    ]);
+
+    const sessions = parseInt(overviewResponse.rows?.[0]?.metricValues?.[0]?.value || '0', 10);
+    const newUsers = parseInt(overviewResponse.rows?.[0]?.metricValues?.[1]?.value || '0', 10);
+    const eventCount = parseInt(overviewResponse.rows?.[0]?.metricValues?.[2]?.value || '0', 10);
+    const pageViews = parseInt(overviewResponse.rows?.[0]?.metricValues?.[3]?.value || '0', 10);
+
+    const topPages = (pagesResponse.rows || [])
+      .map((row) => ({
+        title: row.dimensionValues?.[0]?.value || 'Trang chưa đặt tên',
+        path: row.dimensionValues?.[1]?.value || '/',
+        views: parseInt(row.metricValues?.[0]?.value || '0', 10),
+      }))
+      .filter(
+        (page) =>
+          !page.path.startsWith('/dbg') &&
+          !page.title.includes('INANVNPIS') &&
+          !page.title.includes('VNPIS Solutions')
+      )
+      .slice(0, 10);
 
     const ctr = sessions > 0 ? ((eventCount / sessions) * 100).toFixed(1) + '%' : '0.0%';
 
@@ -109,9 +137,17 @@ export async function GET(request: Request) {
       sessions,
       newUsers,
       eventCount,
+      pageViews,
       ctr,
       topPages,
-      topKeywords,
+      topKeywords: gscData.topKeywords,
+      gscPages: gscData.topPages,
+      gscTotals: {
+        totalClicks: gscData.totalClicks,
+        totalImpressions: gscData.totalImpressions,
+        avgCtr: gscData.avgCtr,
+        avgPosition: gscData.avgPosition,
+      },
     });
   } catch (err: any) {
     console.error('Analytics API Error:', err);
@@ -119,8 +155,16 @@ export async function GET(request: Request) {
       sessions: 0,
       newUsers: 0,
       eventCount: 0,
+      pageViews: 0,
       topPages: [],
       topKeywords: [],
+      gscPages: [],
+      gscTotals: {
+        totalClicks: 0,
+        totalImpressions: 0,
+        avgCtr: '0.0%',
+        avgPosition: '-',
+      },
       error: err.message,
     });
   }
